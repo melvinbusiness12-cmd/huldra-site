@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huldrä</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    background: #050505;
+    color: #e5e5e5;
+    overflow-x: hidden;
+}
+
+/* fog layer */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(120,0,0,0.15) 0%, transparent 70%);
+    animation: fog 30s linear infinite;
+    z-index: -2;
+}
+
+@keyframes fog {
+    0% { transform: translate(-20%, -20%); }
+    50% { transform: translate(-10%, -10%); }
+    100% { transform: translate(-20%, -20%); }
+}
+
+/* tree silhouettes */
+.trees {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: url('https://i.imgur.com/8bKQX7p.png') repeat-x bottom;
+    background-size: contain;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+header img {
+    width: 320px;
+    filter: drop-shadow(0 0 20px rgba(150,0,0,0.7));
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 15px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(150,0,0,0.8);
+}
+
+.page {
+    display: none;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 42px;
+    color: #c40000;
+}
+
+.card {
+    background: rgba(255,255,255,0.03);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.gallery img {
+    width: 220px;
+    margin: 10px;
+    filter: grayscale(40%);
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* custom audio */
+.player {
+    margin: 20px auto;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+
+button {
+    background: #111;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #222;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+</style>
+</head>
+<body>
+
+<div class="trees"></div>
+
+<header>
+    <img src="logo.png" alt="Huldrä logo">
+</header>
+
+<nav>
+    <a onclick="showPage('home')">START</a>
+    <a onclick="showPage('about')">OM</a>
+    <a onclick="showPage('music')">MUSIK</a>
+    <a onclick="showPage('lyrics')">TEXTER</a>
+    <a onclick="showPage('gallery')">GALLERI</a>
+    <a onclick="showPage('contact')">SOCIALS</a>
+</nav>
+
+<div id="home" class="page active">
+    <h1>Huldrä</h1>
+    <div class="card">
+        <p>En viskning från skogen. Ett eko av något gammalt.</p>
+    </div>
+    <div class="card">
+        <p>⚔️ Ny demo kommer snart</p>
+        <p>🌲 Inspirerad av mörk nordisk mytologi</p>
+    </div>
+</div>
+
+<div id="about" class="page">
+    <h1>Om Bandet</h1>
+    <div class="card">
+        <p>Skriv er historia här...</p>
+    </div>
+</div>
+
+<div id="music" class="page">
+    <h1>Demo</h1>
+    <div class="player">
+        <p>Låt 1</p>
+        <audio id="audio1" src="song1.mp3"></audio>
+        <button onclick="togglePlay('audio1')">Play / Pause</button>
+    </div>
+
+    <div class="player">
+        <p>Låt 2</p>
+        <audio id="audio2" src="song2.mp3"></audio>
+        <button onclick="togglePlay('audio2')">Play / Pause</button>
+    </div>
+</div>
+
+<div id="lyrics" class="page">
+    <h1>Låttexter</h1>
+    <div class="card">
+        <p>Här kan ni skriva era texter...</p>
+    </div>
+</div>
+
+<div id="gallery" class="page gallery">
+    <h1>Galleri</h1>
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+</div>
+
+<div id="contact" class="page">
+    <h1>Sociala Medier</h1>
+    <div class="card">
+        <p>Instagram • YouTube • TikTok</p>
+    </div>
+</div>
+
+<footer>
+    <p>© Huldrä</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+function togglePlay(id) {
+    const audio = document.getElementById(id);
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+</script>
+
+</body>
+</html>
